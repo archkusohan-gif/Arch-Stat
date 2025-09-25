@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Building Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="dashboard-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-titles">
+                    <h1>Green Building Analytics Dashboard</h1>
+                    <p class="subtitle">Statistics-Architecture Collaboration Platform</p>
+                </div>
+                <div class="header-meta">
+                    <div class="current-time" id="currentTime"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="dashboard-nav">
+        <div class="container">
+            <div class="nav-tabs">
+                <button class="nav-tab active" data-section="overview">Overview</button>
+                <button class="nav-tab" data-section="analytics">Analytics</button>
+                <button class="nav-tab" data-section="buildings">Buildings</button>
+                <button class="nav-tab" data-section="insights">Insights</button>
+                <button class="nav-tab" data-section="collaboration">Collaboration</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section active">
+                <!-- KPIs Section -->
+                <div class="kpis-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: var(--color-bg-1);">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Total Buildings</h3>
+                            <div class="kpi-value" id="totalBuildings">6</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>12% growth</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: var(--color-bg-2);">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Energy Consumed</h3>
+                            <div class="kpi-value" id="totalEnergy">864.78 GWh</div>
+                            <div class="kpi-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>8.5% reduction</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: var(--color-bg-3);">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Avg Efficiency</h3>
+                            <div class="kpi-value" id="avgEfficiency">1.84 kWh/sqft</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>8.5% improvement</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: var(--color-bg-4);">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Carbon Emissions</h3>
+                            <div class="kpi-value" id="carbonEmissions">345.91 tons</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>15% reduction</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: var(--color-bg-5);">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Energy Costs</h3>
+                            <div class="kpi-value" id="energyCosts">$103.8K</div>
+                            <div class="kpi-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>12% savings</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: var(--color-bg-6);">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Renewable Energy</h3>
+                            <div class="kpi-value" id="renewableEnergy">65.2%</div>
+                            <div class="kpi-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>23% increase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Energy Performance Analytics</h2>
+                    <div class="chart-controls">
+                        <select id="chartFilter" class="form-control">
+                            <option value="all">All Buildings</option>
+                            <option value="office">Office</option>
+                            <option value="residential">Residential</option>
+                            <option value="educational">Educational</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="retail">Retail</option>
+                            <option value="laboratory">Laboratory</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Energy Consumption by Building Type</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="energyByTypeChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Monthly Energy Trends</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="monthlyTrendsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Building Area vs Energy Intensity</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="areaIntensityChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Certification Distribution</h3>
+                        <div class="chart-container" style="position: relative; height: 300px;">
+                            <canvas id="certificationChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Buildings Section -->
+            <section id="buildings" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Building Portfolio Overview</h2>
+                    <div class="table-controls">
+                        <input type="text" id="buildingSearch" class="form-control" placeholder="Search buildings...">
+                        <select id="efficiencyFilter" class="form-control">
+                            <option value="all">All Ratings</option>
+                            <option value="A+">A+ Rating</option>
+                            <option value="A">A Rating</option>
+                            <option value="B">B Rating</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="buildings-table-container">
+                    <table class="buildings-table" id="buildingsTable">
+                        <thead>
+                            <tr>
+                                <th data-sort="name">Building Name <i class="fas fa-sort"></i></th>
+                                <th data-sort="type">Type <i class="fas fa-sort"></i></th>
+                                <th data-sort="area_sqft">Area (sq ft) <i class="fas fa-sort"></i></th>
+                                <th data-sort="certification">Certification <i class="fas fa-sort"></i></th>
+                                <th data-sort="avg_energy_intensity">Energy Intensity <i class="fas fa-sort"></i></th>
+                                <th data-sort="efficiency_rating">Rating <i class="fas fa-sort"></i></th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="buildingsTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Insights Section -->
+            <section id="insights" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Statistical Insights & Recommendations</h2>
+                </div>
+
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h3>Key Findings</h3>
+                        </div>
+                        <div class="insights-list" id="keyInsights">
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <i class="fas fa-chart-bar"></i>
+                            <h3>Performance Analysis</h3>
+                        </div>
+                        <div class="performance-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Best Performing Building Type:</span>
+                                <span class="metric-value">Residential</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Average Energy Savings:</span>
+                                <span class="metric-value">23.4%</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">ROI on Green Features:</span>
+                                <span class="metric-value">18 months</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="insight-card">
+                        <div class="insight-header">
+                            <i class="fas fa-cogs"></i>
+                            <h3>Design Recommendations</h3>
+                        </div>
+                        <div class="recommendations-list">
+                            <div class="recommendation">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Optimize building envelope for 15% energy reduction</span>
+                            </div>
+                            <div class="recommendation">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Implement smart HVAC systems for 20% savings</span>
+                            </div>
+                            <div class="recommendation">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Increase renewable energy to 80% capacity</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Collaboration Section -->
+            <section id="collaboration" class="dashboard-section">
+                <div class="section-header">
+                    <h2>Collaboration Tools</h2>
+                    <div class="collaboration-controls">
+                        <button class="btn btn--primary" id="exportBtn">
+                            <i class="fas fa-download"></i>
+                            Export Report
+                        </button>
+                        <button class="btn btn--secondary" id="shareBtn">
+                            <i class="fas fa-share"></i>
+                            Share Dashboard
+                        </button>
+                    </div>
+                </div>
+
+                <div class="collaboration-grid">
+                    <div class="collaboration-card">
+                        <h3>Project Notes</h3>
+                        <div class="notes-section">
+                            <textarea id="projectNotes" class="form-control" rows="6" placeholder="Add your notes and observations about the building performance data..."></textarea>
+                            <button class="btn btn--primary mt-8" id="saveNotesBtn">Save Notes</button>
+                        </div>
+                    </div>
+
+                    <div class="collaboration-card">
+                        <h3>Team Comments</h3>
+                        <div class="comments-section" id="commentsSection">
+                            <div class="comment">
+                                <div class="comment-header">
+                                    <strong>Architect Lead</strong>
+                                    <span class="comment-time">2 hours ago</span>
+                                </div>
+                                <p>Laboratory building shows highest energy intensity. Consider passive design strategies.</p>
+                            </div>
+                            <div class="comment">
+                                <div class="comment-header">
+                                    <strong>Data Analyst</strong>
+                                    <span class="comment-time">1 day ago</span>
+                                </div>
+                                <p>Strong correlation between building age and efficiency. Newer buildings perform 12% better.</p>
+                            </div>
+                        </div>
+                        <div class="add-comment">
+                            <textarea id="newComment" class="form-control" rows="3" placeholder="Add a comment..."></textarea>
+                            <button class="btn btn--primary mt-8" id="addCommentBtn">Add Comment</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
